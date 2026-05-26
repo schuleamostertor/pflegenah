@@ -1,0 +1,81 @@
+name: Generate Pass
+
+on:
+  workflow_dispatch:
+    inputs:
+      vorname:
+        description: 'Vorname'
+        required: true
+        default: 'Julia'
+      nachname:
+        description: 'Nachname'
+        required: true
+        default: 'Hofmann'
+      typ:
+        description: 'Typ (angehoeriger/besucher/mitarbeiter/bewohner/interessent)'
+        required: true
+        default: 'angehoeriger'
+      wohnbereich:
+        description: 'Wohnbereich (A/B/C)'
+        required: false
+        default: 'A'
+      pflegeheim:
+        description: 'Pflegeheim Name'
+        required: false
+        default: 'Pflegeheim Köln'
+
+jobs:
+  generate:
+    runs-on: macos-latest
+    steps:
+      - name: Generate Pass
+        run: |
+          mkdir -p pass.pass
+
+          # Write certs
+          echo "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUdIRENDQlFTZ0F3SUJBZ0lRTVU3azIyOG5lU2ptMGJVQjFwNlpYakFOQmdrcWhraUc5dzBCQVFzRkFEQjEKTVVRd1FnWURWUVFERER0QmNIQnNaU0JYYjNKc1pIZHBaR1VnUkdWMlpXeHZjR1Z5SUZKbGJHRjBhVzl1Y3lCRApaWEowYVdacFkyRjBhVzl1SUVGMWRHaHZjbWwwZVRFTE1Ba0dBMVVFQ3d3Q1J6UXhFekFSQmdOVkJBb01Da0Z3CmNHeGxJRWx1WXk0eEN6QUpCZ05WQkFZVEFsVlRNQjRYRFRJMk1EVXlOakUxTURjd00xb1hEVEkzTURZeU5URTEKTURjd01sb3dnWlF4S0RBbUJnb0praWFKay9Jc1pBRUJEQmh3WVhOekxtUmxMbkJtYkdWblpXNWhhQzUzWVd4cwpaWFF4THpBdEJnTlZCQU1NSmxCaGMzTWdWSGx3WlNCSlJEb2djR0Z6Y3k1a1pTNXdabXhsWjJWdVlXZ3VkMkZzCmJHVjBNUk13RVFZRFZRUUxEQXBWV2psWVIwczRXa2hYTVJVd0V3WURWUVFLREF4QmNtcGxkR0VnUzNWeWRHa3gKQ3pBSkJnTlZCQVlUQWxWVE1JSUJJakFOQmdrcWhraUc5dzBCQVFFRkFBT0NBUThBTUlJQkNnS0NBUUVBMUVrTgpld3JNZklXZi9nVlVsaDZjTEp6c3BPL3V4R1lCcDVKSi9UQ3VHNU5DWlc1Yi9jVU83MXBMUXFvY3JjajJudVJjCm1DUW1RU3RTYjV2VXh5VjRNZ3N5LzYyS2pySTh2T0YyN2R1TFB4aU1CVnRqaE1ONXBic0FrbHM3WE00Z2RENVEKa25mOG9rYlBJNzFDYkFGdTlFOFoxSkRtRndEWE1ac2RuWUwrdnpkN1kwUDI5N1JxWTBCaEk0OFQxWmszMEFTawp1akVNM1cwMEV1elJONWdFTzVHbDRxV09GK05FYTU5NjFhT0pGVGFQcDhrNmRKR3Zld3AzRjhaN2dSS1ZUVXowClNaT1RIMGFVR0pDYnJVeENqN2pkZm5YU0NWcUMrY2dDRENFbStycDZyVTc3Z1Nud2RLVGNWd0Q0Q1lKRWxOSGQKR05IVXloanNkUUcwbi90NlZ3SURBUUFCbzRJQ2hqQ0NBb0l3REFZRFZSMFRBUUgvQkFJd0FEQWZCZ05WSFNNRQpHREFXZ0JSYjJmb2Q1NW9hQzZPWmRpSlFoajZSeUZ0M3FEQndCZ2dyQmdFRkJRY0JBUVJrTUdJd0xRWUlLd1lCCkJRVUhNQUtHSVdoMGRIQTZMeTlqWlhKMGN5NWhjSEJzWlM1amIyMHZkM2RrY21jMExtUmxjakF4QmdnckJnRUYKQlFjd0FZWWxhSFIwY0RvdkwyOWpjM0F1WVhCd2JHVXVZMjl0TDI5amMzQXdNeTEzZDJSeVp6UXdORENDQVI0RwpBMVVkSUFTQ0FSVXdnZ0VSTUlJQkRRWUpLb1pJaHZkalpBVUJNSUgvTUlIREJnZ3JCZ0VGQlFjQ0FqQ0J0Z3lCCnMxSmxiR2xoYm1ObElHOXVJSFJvYVhNZ1kyVnlkR2xtYVdOaGRHVWdZbmtnWVc1NUlIQmhjblI1SUdGemMzVnQKWlhNZ1lXTmpaWEIwWVc1alpTQnZaaUIwYUdVZ2RHaGxiaUJoY0hCc2FXTmhZbXhsSUhOMFlXNWtZWEprSUhSbApjbTF6SUdGdVpDQmpiMjVrYVhScGIyNXpJRzltSUhWelpTd2dZMlZ5ZEdsbWFXTmhkR1VnY0c5c2FXTjVJR0Z1ClpDQmpaWEowYVdacFkyRjBhVzl1SUhCeVlXTjBhV05sSUhOMFlYUmxiV1Z1ZEhNdU1EY0dDQ3NHQVFVRkJ3SUIKRml0b2RIUndjem92TDNkM2R5NWhjSEJzWlM1amIyMHZZMlZ5ZEdsbWFXTmhkR1ZoZFhSb2IzSnBkSGt2TUI0RwpBMVVkSlFRWE1CVUdDQ3NHQVFVRkJ3TUNCZ2txaGtpRzkyTmtCQTR3TWdZRFZSMGZCQ3N3S1RBbm9DV2dJNFloCmFIUjBjRG92TDJOeWJDNWhjSEJzWlM1amIyMHZkM2RrY21jMExUZ3VZM0pzTUIwR0ExVWREZ1FXQkJTRnpnRUkKY2NhMWNkNUdvdTdsZ1k5SDcwblRmVEFPQmdOVkhROEJBZjhFQkFNQ0I0QXdLQVlLS29aSWh2ZGpaQVlCRUFRYQpEQmh3WVhOekxtUmxMbkJtYkdWblpXNWhhQzUzWVd4c1pYUXdFQVlLS29aSWh2ZGpaQVlEQWdRQ0JRQXdEUVlKCktvWklodmNOQVFFTEJRQURnZ0VCQUgreWR2K1U0SDlFNGs1ajJuby9FWWxLZ096djQ4NVNXZUNMS1IrNWUyb0QKWFJ6NE9iOUlhcDRJQjhQc2hwMXFGVG9wYlZMYXJ0eHNDOTVNM0hKNVhPTDN0VEkvak9RS29PeWwrUzhFeEkvZwpQNFJwSlhpZys1b1JEQmFMSDJqUjI2VTFmNFQweVBDRTB0MkVGZmwxc05aRXBxcDFlY21zRC9wOTFudVE5Y1QzCk1WNlRBM0dudjJvc2EzRUQ5VGFacG5jdVF2bU1HSm5EMEJ3TWRUbzI4K0JlZndoUkJsZmZPOFdHUStRZjJUVVYKdVpQUVFrcHgzVnI5S1QzeldWWXZZU2NveW9DSTBxVkpxdjBxbUYwMkxuRHV0NEVuMU9TNFR5emxHRnpnT3V5MgpjMVN3RmFlTnZrZFZWSkR6NHhmWjlHQkVoMWhFYzRxMjBJajRoZWIvY0RvPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==" | base64 --decode > cert.pem
+          echo "LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV2QUlCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktZd2dnU2lBZ0VBQW9JQkFRRFVTUTE3Q3N4OGhaLysKQlZTV0hwd3NuT3lrNys3RVpnR25ra245TUs0YmswSmxibHY5eFE3dldrdENxaHl0eVBhZTVGeVlKQ1pCSzFKdgptOVRISlhneUN6TC9yWXFPc2p5ODRYYnQyNHMvR0l3RlcyT0V3M21sdXdDU1d6dGN6aUIwUGxDU2QveWlSczhqCnZVSnNBVzcwVHhuVWtPWVhBTmN4bXgyZGd2Ni9OM3RqUS9iM3RHcGpRR0VqanhQVm1UZlFCS1M2TVF6ZGJUUVMKN05FM21BUTdrYVhpcFk0WDQwUnJuM3JWbzRrVk5vK255VHAwa2E5N0NuY1h4bnVCRXBWTlRQUkprNU1mUnBRWQprSnV0VEVLUHVOMStkZElKV29MNXlBSU1JU2I2dW5xdFR2dUJLZkIwcE54WEFQZ0pna1NVMGQwWTBkVEtHT3gxCkFiU2YrM3BYQWdNQkFBRUNnZ0VBQWhQbk1EVTQ5Z2xFeDduUTlxNjg1M2ZFMXZSdkhwdmZwa1dyUnB3Z3p6d1AKMnhTOUcxQnFqZ0ZtV1o3TVpib29KZ0l6UzVYcWpDaUZaQ1VtTTNESjQ1bTVrbVNlL3FwVUo5dkhUQnF3VStFMgpaMmhhSXF3d2M1MldZN3ZoK0w5WHU0ZjU4TXdyTGhCUTZnajRFZ1FiekR5VFM1YzFRRzBOa2JPQTJpVjdobUN3CmFOYUhOejM0K0VaRVJwMmprMlRDRWJNcnZKZGRub3JIVlhsOG5LSHYxV2liRmNldjNuMzRueVpYMk80cDlDOG8KaExHQWtCTWdoTTIyeWwrelNCeDRMZ0NnZllBR3poeTEwY3VCaCtSNWhSNDdhcElYSEZJNGhFOElSYUw2ZG5aVQpOcXVoRjJnR0VEVG41WTAybHg2ZCtkVW5WZTJqREhPRXFCMnVRZVo3UVFLQmdRRHRURTZZTG5ONytYb3JSQ2FICkR2WDBDUDJYVzM0VTJjeHpRbTFRTnFEK2NpNFhLRHlYWlN4d0VuTmZFSlYrVlhuckNJR0RCcU9ndExrR25vSVcKZjFSeFZsc1lnUXp4T2xwclhRejN1dUJJL1pmcjZJSUxrYmI2bDZMajdPUlllaVIwZ2FkL2ZVQXhyck9CVGpsUwpuanVpaTdDUk0zU2M2QXVwRGtJTkIxSmV0d0tCZ1FEbEJCZTNOamlrblVDYVhBelFUS1Z1S2s2M1Fta3ZOeUZiCll2Tk1Ba3hKd3dGY0JZZ1pzL21ueHovQkVLaFJZamJYZ0FKWk1HcEFTbXB2SnhRYnBkUFhnUVdITmxhSHJQblkKTGNyeS9LbkNaRDRXSFpPczJYYVdmc3RFRkhOYTJvNGdqa0FKRDN3L3VTOFdCMzZONnE3a2pOTlE5bjMwSWsxaQo4WFRKRVBBaFlRS0JnRGNXVmRDQ1NCRHBzM0REMjJYVEZVblhwSGMwcUNwUy9XRnNkRkFBdnBNVEVwd1JuUzlRCkwyYTlBY2Q1NUJwMTRWMnNsZFJEQUUxWVp2T2diSGFvaklQYkZqNjBCcnNoWHNnNXk3N2V4UjVzc0kzMVplc2wKb3FLOS9QU0lrK0h1U1BRNi9SVmRrRDk0WFBlUm4wRU10cTlmV2xmNjZBRmM1UWdUNVVWOUE2UTFBb0dBZDFGdgpqYndKUFBMVk10Y2NzZllOQnQyeUQxYmhlSUVQdHc1UjFsc29KaEljaGpZM2w3U21NUnpsZ1pCTk1jR3E4eEkxCnB3UkxoMTErSUpWS3E3RDFNMFY4Zk5yNXNFeVdDMlNvWlhyd2MyQkkzTHJpTXQ5R0l0akN6S0NmRFVuclhOamcKVWhnb1V3Y0hta0dqVlF0ZHZhUUZnUnc3dVZPWjRDQVBDYWJ5aFdFQ2dZQmJVS1pnMjdUTy9hbFRuSGY4T2lBcgpZTC9TVnRodThtR2loeHhYRnhZaHAya2JCeUN0SkJRSTJ3SUVIa3BrSjQzZjB3bnZiUUpQMUtBTmpqeDR2TWQzClJ1em1HSjVDOWRSYWlkNGpTNjhrVVR0RFVHUHlNWHdWZDJTWFFzb3BqZ0wyVXNIMk5qMFFJVFBKRE9LTFlEb2sKSVJsb0plMkVJRTBuYUs1N0pPeERmQT09Ci0tLS0tRU5EIFBSSVZBVEUgS0VZLS0tLS0K" | base64 --decode > key.pem
+          echo "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUVWVENDQXoyZ0F3SUJBZ0lVRTl4M2xWSng1VDNHTXVqTS8rVWg4OHpGenRJd0RRWUpLb1pJaHZjTkFRRUwKQlFBd1lqRUxNQWtHQTFVRUJoTUNWVk14RXpBUkJnTlZCQW9UQ2tGd2NHeGxJRWx1WXk0eEpqQWtCZ05WQkFzVApIVUZ3Y0d4bElFTmxjblJwWm1sallYUnBiMjRnUVhWMGFHOXlhWFI1TVJZd0ZBWURWUVFERXcxQmNIQnNaU0JTCmIyOTBJRU5CTUI0WERUSXdNVEl4TmpFNU16WXdORm9YRFRNd01USXhNREF3TURBd01Gb3dkVEZFTUVJR0ExVUUKQXd3N1FYQndiR1VnVjI5eWJHUjNhV1JsSUVSbGRtVnNiM0JsY2lCU1pXeGhkR2x2Ym5NZ1EyVnlkR2xtYVdOaApkR2x2YmlCQmRYUm9iM0pwZEhreEN6QUpCZ05WQkFzTUFrYzBNUk13RVFZRFZRUUtEQXBCY0hCc1pTQkpibU11Ck1Rc3dDUVlEVlFRR0V3SlZVekNDQVNJd0RRWUpLb1pJaHZjTkFRRUJCUUFEZ2dFUEFEQ0NBUW9DZ2dFQkFOQWYKZUtwNkp6S3dSbC9uRjNiWW9KME9LWTZ0UFRLbHhHczN5ZVJCa1dxM2VYRmRERFFFWUhYM3JrT1BSOFNHSGdqbwp2OVk1VWk4ZVoveHg4WUp0UEg0R1VuYWRMTHpWUStteHRMeEFPbmhSWFZHaEplRytiSkdkYXlGWkdFSFZENDF0ClFTbzVTaUhna0o5T0UwL1FqSm95dU5kcWtoNGxhcVF5emlJWmhRVmczQUpLOGxycmQza0NmY0NYVkd5U2puWUIKNWthUDVlWXErNkt3clJpdGJUT0ZPQ09MNm9xVzdaK3VaaytqREVBbmJaWFFZb2paUXlrbi9lMmt2MU11a0JWbApQTmt1WW1RekhXeHEzWTRocXFSZkZjWXc3Vi9takRhU2xMZmNPUUlBKzJTTTFBeUI4ai9WTkplSGRTYkNiNjRECll5RU1lOVFic1dMRkFweTkvYThDQXdFQUFhT0I3ekNCN0RBU0JnTlZIUk1CQWY4RUNEQUdBUUgvQWdFQU1COEcKQTFVZEl3UVlNQmFBRkN2UWFVZVVkZ24rOUd1TkxrQ205MGROZndoZU1FUUdDQ3NHQVFVRkJ3RUJCRGd3TmpBMApCZ2dyQmdFRkJRY3dBWVlvYUhSMGNEb3ZMMjlqYzNBdVlYQndiR1V1WTI5dEwyOWpjM0F3TXkxaGNIQnNaWEp2CmIzUmpZVEF1QmdOVkhSOEVKekFsTUNPZ0lhQWZoaDFvZEhSd09pOHZZM0pzTG1Gd2NHeGxMbU52YlM5eWIyOTAKTG1OeWJEQWRCZ05WSFE0RUZnUVVXOW42SGVlYUdndWptWFlpVUlZK2tjaGJkNmd3RGdZRFZSMFBBUUgvQkFRRApBZ0VHTUJBR0NpcUdTSWIzWTJRR0FnRUVBZ1VBTUEwR0NTcUdTSWIzRFFFQkN3VUFBNElCQVFBL1ZqMmU1YmJECmVlWkZJR2k5djNPTExCS2VBdU91Z0NLTUJCN0RVc2h3Z0tqN3pxZXcxVUpFZ2dPQ1R3YjhPMGtVKzloMFVvV3YKcDUwaDV3RVNBNS9OUUZqUUFkZS9Nb01yVTFnb1BPNmNuMVIyUFdRbnhuNk5IVGhOTGE2QjVybWx1SnlKbFBlZgp4NGVsVVdZMEd6bHhPU1RqaDJmdnBiRm9lNHp1UGZldXRudmkwdi9mWWNacWRVbVZJa1NvQlB5VXVBc3VPUkZKCkV0SGxnZXBaQUU5YlBGbzIybm9pY3drSmFjM0FmT3JpSlA2WVJMajQ3N0p4UHhwZDFGMStNMDJjSFNTK0FQQ1EKQTFpWlFUMHhXbUpBcnptb1VVT1Nxd1Nvbk1KTnNVdlNxM3hLWCt1ZE83eFBpRUFHRS8rUUY0b0lSeW5vWXBncApwVThSQldrNnovS2YKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=" | base64 --decode > wwdr.pem
+
+          # Create pass.json
+          cat > pass.pass/pass.json << EOF
+          {
+            "formatVersion": 1,
+            "passTypeIdentifier": "pass.de.pflegenah.wallet",
+            "serialNumber": "test-$(date +%s)",
+            "teamIdentifier": "UZ9XGK8ZHW",
+            "organizationName": "${{ github.event.inputs.pflegeheim }}",
+            "description": "PflegeNah ${{ github.event.inputs.typ }}",
+            "backgroundColor": "rgb(24,95,165)",
+            "foregroundColor": "rgb(255,255,255)",
+            "labelColor": "rgba(255,255,255,0.8)",
+            "generic": {
+              "primaryFields": [{"key":"name","label":"NAME","value":"${{ github.event.inputs.vorname }} ${{ github.event.inputs.nachname }}"}],
+              "secondaryFields": [{"key":"typ","label":"TYP","value":"${{ github.event.inputs.typ }}"}],
+              "auxiliaryFields": [{"key":"wb","label":"WOHNBEREICH","value":"WB ${{ github.event.inputs.wohnbereich }}"}],
+              "backFields": [
+                {"key":"nachrichten","label":"Nachrichten","value":"https://endearing-haupia-2a4e5c.netlify.app/nachrichten.html"},
+                {"key":"feedback","label":"Feedback","value":"https://endearing-haupia-2a4e5c.netlify.app/pflegenah-feedback.html"}
+              ]
+            }
+          }
+          EOF
+
+          # Create manifest
+          PASS_HASH=$(openssl dgst -sha1 -binary pass.pass/pass.json | xxd -p | tr -d '\n')
+          echo "{\"pass.json\":\"\"}" > pass.pass/manifest.json
+
+          # Sign
+          openssl smime -binary -sign             -certfile wwdr.pem             -signer cert.pem             -inkey key.pem             -in pass.pass/manifest.json             -out pass.pass/signature             -outform DER
+
+          # Create .pkpass
+          cd pass.pass && zip -j ../pflegenah.pkpass pass.json manifest.json signature
+          cd ..
+          echo "Pass created!"
+          ls -la pflegenah.pkpass
+
+      - name: Upload Pass
+        uses: actions/upload-artifact@v4
+        with:
+          name: pflegenah-pass
+          path: pflegenah.pkpass
